@@ -1,0 +1,44 @@
+.sd-page { padding-top: var(--nav-h); }
+.sd-hero { background:var(--bg2); padding:56px 0; border-bottom:1px solid var(--border); }
+.breadcrumb { font-size:13px; color:var(--sub); margin-bottom:24px; }
+.breadcrumb a { color:var(--sub); text-decoration:none; } .breadcrumb a:hover { color:var(--acc); }
+.sd-hero-inner { display:flex; gap:28px; align-items:flex-start; }
+.sd-icon { font-size:4rem; flex-shrink:0; }
+.sd-cat { font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--acc2); background:rgba(61,92,58,.1); padding:4px 12px; border-radius:50px; display:inline-block; margin-bottom:10px; }
+.sd-meta { display:flex; gap:20px; flex-wrap:wrap; margin-top:18px; }
+.sd-meta span { font-size:13px; color:var(--sub); font-weight:500; }
+
+.sd-body { display:grid; grid-template-columns:1fr 380px; gap:40px; padding:56px 28px; align-items:start; }
+.sd-main { display:flex; flex-direction:column; gap:28px; }
+.sd-pricing-card { background:var(--card); border-radius:var(--radius-lg); padding:32px; border:1.5px solid var(--border); box-shadow:var(--shadow); }
+.sd-pricing-card h3 { font-size:1.1rem; font-weight:700; margin-bottom:20px; }
+.sd-price-row { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--border); font-size:14px; color:var(--sub); }
+.sd-price-row:last-of-type { border-bottom:none; }
+.sdp-val { font-weight:700; color:var(--text); font-size:15px; }
+.sd-note { text-align:center; font-size:12px; color:var(--sub); margin-top:12px; }
+.sd-what { background:var(--card); border-radius:var(--radius-lg); padding:32px; border:1.5px solid var(--border); }
+.sd-what h3 { font-size:1.1rem; font-weight:700; margin-bottom:18px; }
+.sd-includes { list-style:none; }
+.sd-includes li { padding:10px 0; border-bottom:1px solid var(--border); font-size:14px; color:var(--text2); }
+.sd-includes li:last-child { border-bottom:none; }
+
+.sd-side h3 { font-size:1.1rem; font-weight:700; margin-bottom:18px; }
+.sd-pros { display:flex; flex-direction:column; gap:14px; }
+.sdp-card { display:flex; align-items:center; gap:14px; background:var(--card); border-radius:var(--radius); padding:16px 18px; border:1.5px solid var(--border); box-shadow:var(--shadow); }
+.sdp-avatar { width:46px; height:46px; border-radius:50%; background:var(--bg2); display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
+.sdp-info { flex:1; }
+.sdp-name { font-weight:700; font-size:14px; }
+.sdp-role { font-size:12px; color:var(--sub); margin-bottom:4px; }
+.sdp-rating { font-size:12px; color:var(--acc); font-weight:600; }
+.sdp-btn { padding:8px 16px; font-size:13px; }
+
+.sd-related { display:flex; flex-direction:column; gap:10px; }
+.sd-rel-card { display:flex; gap:14px; align-items:center; background:var(--card); border-radius:var(--radius); padding:14px 18px; border:1.5px solid var(--border); text-decoration:none; color:var(--text); transition:var(--transition); font-size:1.4rem; }
+.sd-rel-card:hover { border-color:rgba(217,107,58,.3); box-shadow:var(--shadow); }
+.sdr-name { font-weight:700; font-size:14px; }
+.sdr-price { font-size:12px; color:var(--acc); font-weight:600; }
+
+@media (max-width:900px) {
+  .sd-body { grid-template-columns:1fr; }
+  .sd-hero-inner { flex-direction:column; }
+}

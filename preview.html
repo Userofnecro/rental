@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ServeNow – Theme Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&family=Space+Grotesk:wght@500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+/* ---- THEME VARIABLES ---- */
+body.t1{--bg:#0a0f1e;--bg2:#111827;--card:#141d2f;--acc:#d4a843;--acc2:#f0c060;--text:#fff;--sub:#9ca3af;--nav-bg:rgba(10,15,30,0.92);--font:'Inter',sans-serif;--head:'Plus Jakarta Sans',sans-serif;--btn-text:#0a0f1e}
+body.t2{--bg:#f8faff;--bg2:#eef3ff;--card:#fff;--acc:#1a6fff;--acc2:#0051cc;--text:#0f172a;--sub:#64748b;--nav-bg:rgba(255,255,255,0.95);--font:'Inter',sans-serif;--head:'Plus Jakarta Sans',sans-serif;--btn-text:#fff}
+body.t3{--bg:#0d0015;--bg2:#130020;--card:#1a0035;--acc:#8b5cf6;--acc2:#a78bfa;--text:#fff;--sub:#a78bfa;--nav-bg:rgba(13,0,21,0.92);--font:'Space Grotesk',sans-serif;--head:'Space Grotesk',sans-serif;--btn-text:#fff}
+body.t4{--bg:#faf7f2;--bg2:#f0ebe2;--card:#fff;--acc:#e07843;--acc2:#3d5c3a;--text:#1c1c1c;--sub:#6b6b6b;--nav-bg:rgba(250,247,242,0.95);--font:'Inter',sans-serif;--head:'Playfair Display',serif;--btn-text:#fff}
+
+body{background:var(--bg);color:var(--text);font-family:var(--font);transition:background .4s,color .4s}
+
+/* ---- THEME SWITCHER ---- */
+.switcher{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.1)}
+.switcher span{color:#fff;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;margin-right:6px}
+.tb{padding:8px 18px;border-radius:30px;border:2px solid rgba(255,255,255,0.25);background:transparent;color:#fff;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+.tb:hover,.tb.active{border-color:#fff;background:#fff;color:#000}
+
+/* ---- NAVBAR ---- */
+nav{position:fixed;top:54px;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid rgba(128,128,128,0.12)}
+.logo{font-family:var(--head);font-size:22px;font-weight:800;color:var(--acc)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--text);text-decoration:none;font-size:14px;font-weight:500;opacity:.8;transition:.2s}
+.nav-links a:hover{opacity:1;color:var(--acc)}
+.nav-btn{padding:10px 22px;border-radius:30px;background:var(--acc);color:var(--btn-text);font-weight:700;font-size:14px;border:none;cursor:pointer;transition:.2s}
+.nav-btn:hover{opacity:.88;transform:translateY(-1px)}
+
+/* ---- HERO ---- */
+.hero{position:relative;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding-top:120px}
+#webgl-canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:720px;padding:0 20px}
+.hero-badge{display:inline-block;padding:6px 16px;border-radius:30px;background:rgba(128,128,128,0.15);border:1px solid rgba(128,128,128,0.25);font-size:13px;color:var(--acc);font-weight:600;margin-bottom:20px;backdrop-filter:blur(4px)}
+.hero h1{font-family:var(--head);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;line-height:1.15;margin-bottom:18px}
+.hero h1 span{color:var(--acc)}
+.hero p{font-size:1.1rem;color:var(--sub);margin-bottom:36px;line-height:1.7}
+.search-bar{display:flex;background:var(--card);border-radius:50px;padding:6px 6px 6px 22px;gap:8px;max-width:540px;margin:0 auto;box-shadow:0 8px 40px rgba(0,0,0,0.18)}
+.search-bar input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:15px;font-family:var(--font)}
+.search-bar input::placeholder{color:var(--sub)}
+.search-bar button{padding:12px 28px;border-radius:40px;background:var(--acc);color:var(--btn-text);border:none;font-weight:700;cursor:pointer;font-size:14px}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:44px}
+.stat{text-align:center}
+.stat-num{font-size:1.8rem;font-weight:800;color:var(--acc)}
+.stat-label{font-size:12px;color:var(--sub);margin-top:2px}
+
+/* ---- SECTIONS ---- */
+section{padding:90px 5%}
+.section-tag{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+.section-title{font-family:var(--head);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;margin-bottom:14px}
+.section-sub{color:var(--sub);font-size:1rem;max-width:520px;line-height:1.7}
+.section-header{margin-bottom:52px}
+
+/* ---- SERVICES ---- */
+.services{background:var(--bg2)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.service-card{background:var(--card);border-radius:18px;padding:28px 20px;text-align:center;cursor:pointer;transition:.25s;border:1.5px solid transparent;position:relative;overflow:hidden}
+body.t1 .service-card{box-shadow:0 4px 24px rgba(0,0,0,0.3)}
+body.t3 .service-card{box-shadow:0 4px 30px rgba(139,92,246,0.12)}
+body.t2 .service-card, body.t4 .service-card{box-shadow:0 4px 20px rgba(0,0,0,0.07)}
+.service-card:hover{border-color:var(--acc);transform:translateY(-5px)}
+.s-icon{font-size:2.2rem;margin-bottom:14px}
+.s-name{font-weight:700;font-size:14px;margin-bottom:4px}
+.s-price{font-size:12px;color:var(--sub)}
+
+/* ---- HOW IT WORKS ---- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.step{text-align:center;padding:36px 24px;background:var(--card);border-radius:20px}
+body.t1 .step{box-shadow:0 4px 24px rgba(0,0,0,0.2)}
+body.t3 .step{box-shadow:0 4px 30px rgba(139,92,246,0.1)}
+.step-num{width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--btn-text);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;margin:0 auto 18px}
+.step h3{font-family:var(--head);font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.step p{font-size:.9rem;color:var(--sub);line-height:1.6}
+
+/* ---- PROS ---- */
+.pros-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.pro-card{background:var(--card);border-radius:20px;padding:28px;display:flex;gap:16px;align-items:flex-start;transition:.2s;border:1.5px solid transparent}
+.pro-card:hover{border-color:var(--acc);transform:translateY(-3px)}
+.pro-avatar{width:56px;height:56px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.pro-name{font-weight:700;font-size:15px;margin-bottom:4px}
+.pro-role{font-size:12px;color:var(--sub);margin-bottom:8px}
+.pro-rating{font-size:13px;color:var(--acc);font-weight:600}
+.pro-jobs{font-size:12px;color:var(--sub);margin-left:8px}
+
+/* ---- TESTIMONIALS ---- */
+.testimonials{background:var(--bg2)}
+.test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.test-card{background:var(--card);border-radius:20px;padding:28px}
+.test-stars{color:var(--acc);font-size:18px;margin-bottom:14px}
+.test-text{font-size:.95rem;color:var(--sub);line-height:1.7;margin-bottom:18px}
+.test-author{font-weight:700;font-size:14px}
+
+/* ---- CTA ---- */
+.cta-section{text-align:center;padding:100px 5%;background:linear-gradient(135deg,var(--acc) 0%,var(--acc2) 100%)}
+.cta-section h2{font-family:var(--head);font-size:2.2rem;font-weight:800;color:#fff;margin-bottom:16px}
+.cta-section p{color:rgba(255,255,255,0.85);margin-bottom:32px;font-size:1rem}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-btn-w{padding:14px 32px;border-radius:40px;background:#fff;color:var(--acc);font-weight:700;border:none;cursor:pointer;font-size:15px}
+.cta-btn-o{padding:14px 32px;border-radius:40px;background:transparent;color:#fff;font-weight:700;border:2px solid rgba(255,255,255,0.6);cursor:pointer;font-size:15px}
+
+/* ---- FOOTER ---- */
+footer{background:var(--bg2);padding:60px 5% 30px;border-top:1px solid rgba(128,128,128,0.12)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .logo{display:block;margin-bottom:14px}
+.footer-brand p{font-size:.9rem;color:var(--sub);line-height:1.7;max-width:260px}
+.footer-col h4{font-weight:700;font-size:14px;margin-bottom:16px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:10px}
+.footer-col a{color:var(--sub);text-decoration:none;font-size:13px;transition:.2s}
+.footer-col a:hover{color:var(--acc)}
+.footer-bottom{border-top:1px solid rgba(128,128,128,0.12);padding-top:24px;display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+
+@media(max-width:700px){
+  .steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body class="t1">
+
+<!-- THEME SWITCHER -->
+<div class="switcher">
+  <span>🎨 Choose Theme:</span>
+  <button class="tb active" onclick="setTheme(1,'this')">1 · Dark Elite</button>
+  <button class="tb" onclick="setTheme(2,'this')">2 · Ocean Fresh</button>
+  <button class="tb" onclick="setTheme(3,'this')">3 · Midnight Purple</button>
+  <button class="tb" onclick="setTheme(4,'this')">4 · Warm Earth</button>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">ServeNow</div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Professionals</a></li>
+    <li><a href="#">How It Works</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button class="nav-btn">Book Now</button>
+</nav>
+
+<!-- HERO WITH WEBGL -->
+<section class="hero">
+  <canvas id="webgl-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">⚡ Trusted by 50,000+ customers</div>
+    <h1>Your Home,<br/><span>Perfectly Serviced</span></h1>
+    <p>Book verified plumbers, electricians, cleaners, massagers & more — in minutes.</p>
+    <div class="search-bar">
+      <input type="text" placeholder="What service do you need?"/>
+      <button>Search</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">12K+</div><div class="stat-label">Professionals</div></div>
+      <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Jobs Done</div></div>
+      <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Avg Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="section-header">
+    <div class="section-tag">Our Services</div>
+    <div class="section-title">Everything Your Home Needs</div>
+    <div class="section-sub">From urgent repairs to regular upkeep — book trusted professionals in one tap.</div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="s-icon">🔧</div><div class="s-name">Plumbing</div><div class="s-price">From $29</div></div>
+    <div class="service-card"><div class="s-icon">⚡</div><div class="s-name">Electrical</div><div class="s-price">From $35</div></div>
+    <div class="service-card"><div class="s-icon">🧹</div><div class="s-name">Cleaning</div><div class="s-price">From $49</div></div>
+    <div class="service-card"><div class="s-icon">💆</div><div class="s-name">Massage</div><div class="s-price">From $59</div></div>
+    <div class="service-card"><div class="s-icon">🎨</div><div class="s-name">Painting</div><div class="s-price">From $79</div></div>
+    <div class="service-card"><div class="s-icon">🪚</div><div class="s-name">Carpentry</div><div class="s-price">From $45</div></div>
+    <div class="service-card"><div class="s-icon">❄️</div><div class="s-name">AC Repair</div><div class="s-price">From $55</div></div>
+    <div class="service-card"><div class="s-icon">🌿</div><div class="s-name">Landscaping</div><div class="s-price">From $65</div></div>
+    <div class="service-card"><div class="s-icon">🏠</div><div class="s-name">Roofing</div><div class="s-price">From $99</div></div>
+    <div class="service-card"><div class="s-icon">🚪</div><div class="s-name">Locksmith</div><div class="s-price">From $39</div></div>
+    <div class="service-card"><div class="s-icon">🐛</div><div class="s-name">Pest Control</div><div class="s-price">From $49</div></div>
+    <div class="service-card"><div class="s-icon">📦</div><div class="s-name">Moving</div><div class="s-price">From $89</div></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="section-header">
+    <div class="section-tag">How It Works</div>
+    <div class="section-title">Book in 3 Simple Steps</div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><h3>Pick a Service</h3><p>Browse our 50+ categories and select the service you need right now.</p></div>
+    <div class="step"><div class="step-num">2</div><h3>Choose a Pro</h3><p>View profiles, ratings, and reviews. Pick the professional that fits best.</p></div>
+    <div class="step"><div class="step-num">3</div><h3>Get It Done</h3><p>Confirm your booking, track your pro in real time, and pay securely.</p></div>
+  </div>
+</section>
+
+<!-- PROFESSIONALS -->
+<section class="services">
+  <div class="section-header">
+    <div class="section-tag">Top Rated</div>
+    <div class="section-title">Meet Our Professionals</div>
+    <div class="section-sub">All pros are background-verified, insured, and rated by real customers.</div>
+  </div>
+  <div class="pros-grid">
+    <div class="pro-card"><div class="pro-avatar">👨‍🔧</div><div><div class="pro-name">James Miller</div><div class="pro-role">Master Plumber</div><div class="pro-rating">★★★★★ 4.9<span class="pro-jobs">· 312 jobs</span></div></div></div>
+    <div class="pro-card"><div class="pro-avatar">👩‍🔬</div><div><div class="pro-name">Sarah Chen</div><div class="pro-role">Deep Cleaner</div><div class="pro-rating">★★★★★ 5.0<span class="pro-jobs">· 480 jobs</span></div></div></div>
+    <div class="pro-card"><div class="pro-avatar">👨‍💼</div><div><div class="pro-name">David Roy</div><div class="pro-role">Electrician</div><div class="pro-rating">★★★★☆ 4.8<span class="pro-jobs">· 209 jobs</span></div></div></div>
+    <div class="pro-card"><div class="pro-avatar">👩‍🎨</div><div><div class="pro-name">Priya Patel</div><div class="pro-role">Massage Therapist</div><div class="pro-rating">★★★★★ 4.9<span class="pro-jobs">· 175 jobs</span></div></div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <div class="section-tag">Reviews</div>
+    <div class="section-title">What Customers Say</div>
+  </div>
+  <div class="test-grid">
+    <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">"The plumber arrived in 30 mins and fixed our burst pipe instantly. Absolutely outstanding service!"</div><div class="test-author">— Mark T., New York</div></div>
+    <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">"My apartment has never looked this clean. Super professional and thorough. Will book again!"</div><div class="test-author">— Anita R., Chicago</div></div>
+    <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">"The electrician was punctual, skilled and explained everything clearly. Best platform I've used."</div><div class="test-author">— Kevin L., Austin</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to Book Your Service?</h2>
+  <p>Join 50,000+ happy homeowners who trust ServeNow every day.</p>
+  <div class="cta-btns">
+    <button class="cta-btn-w">Get Started Free</button>
+    <button class="cta-btn-o">Browse Services</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="logo">ServeNow</span><p>The easiest way to book trusted home service professionals near you, 24/7.</p></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="#">Plumbing</a></li><li><a href="#">Electrical</a></li><li><a href="#">Cleaning</a></li><li><a href="#">Massage</a></li><li><a href="#">Painting</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Press</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Help Center</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 ServeNow. All rights reserved.</span><span>Made with ❤️</span></div>
+</footer>
+
+<script>
+// ---- THEME SWITCHER ----
+function setTheme(n, btn) {
+  document.body.className = 't' + n;
+  document.querySelectorAll('.tb').forEach((b,i) => b.classList.toggle('active', i===n-1));
+  initWebGL();
+}
+
+// ---- WEBGL PARTICLE ANIMATION ----
+let renderer, scene, camera, particles, animId;
+function initWebGL() {
+  const canvas = document.getElementById('webgl-canvas');
+  if (animId) cancelAnimationFrame(animId);
+  if (renderer) renderer.dispose();
+
+  const cls = document.body.className;
+  const colors = {t1:[0.83,0.66,0.26], t2:[0.1,0.44,1.0], t3:[0.545,0.361,0.965], t4:[0.878,0.471,0.263]};
+  const col = colors[cls] || colors.t1;
+
+  renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(60, canvas.offsetWidth/canvas.offsetHeight, 0.1, 1000);
+  camera.position.z = 5;
+
+  const geo = new THREE.BufferGeometry();
+  const count = 1800;
+  const positions = new Float32Array(count * 3);
+  const opacities = new Float32Array(count);
+  for (let i=0; i<count; i++) {
+    positions[i*3]   = (Math.random()-0.5)*14;
+    positions[i*3+1] = (Math.random()-0.5)*10;
+    positions[i*3+2] = (Math.random()-0.5)*8;
+    opacities[i] = Math.random();
+  }
+  geo.setAttribute('position', new THREE.BufferAttribute(positions,3));
+
+  const mat = new THREE.PointsMaterial({color:new THREE.Color(...col), size:0.04, transparent:true, opacity:0.72});
+  particles = new THREE.Points(geo, mat);
+  scene.add(particles);
+
+  // Add soft mesh lines
+  const lineMat = new THREE.LineBasicMaterial({color:new THREE.Color(...col), opacity:0.08, transparent:true});
+  for (let i=0;i<6;i++){
+    const pts=[new THREE.Vector3((Math.random()-0.5)*12,(Math.random()-0.5)*8,0),new THREE.Vector3((Math.random()-0.5)*12,(Math.random()-0.5)*8,0)];
+    const lg=new THREE.BufferGeometry().setFromPoints(pts);
+    scene.add(new THREE.Line(lg,lineMat));
+  }
+
+  function tick() {
+    animId = requestAnimationFrame(tick);
+    particles.rotation.y += 0.0007;
+    particles.rotation.x += 0.0003;
+    renderer.render(scene, camera);
+  }
+  tick();
+}
+
+window.addEventListener('resize', () => {
+  const c = document.getElementById('webgl-canvas');
+  if (renderer) {
+    renderer.setSize(c.offsetWidth, c.offsetHeight);
+    camera.aspect = c.offsetWidth/c.offsetHeight;
+    camera.updateProjectionMatrix();
+  }
+});
+
+// Init on load
+window.addEventListener('load', initWebGL);
+</script>
+</body>
+</html>

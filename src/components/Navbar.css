@@ -1,0 +1,94 @@
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  transition: background var(--transition), box-shadow var(--transition);
+}
+.navbar.scrolled {
+  background: rgba(250,247,242,0.95);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 2px 20px rgba(61,37,20,0.09);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+.nav-logo {
+  font-family: var(--head);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--acc);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo-icon { font-size: 1rem; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.nl {
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text2);
+  transition: color var(--transition);
+  position: relative;
+}
+.nl::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 100%;
+  height: 2px;
+  background: var(--acc);
+  border-radius: 2px;
+  transition: right var(--transition);
+}
+.nl:hover, .nl.active { color: var(--acc); }
+.nl:hover::after, .nl.active::after { right: 0; }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.nav-cta { padding: 10px 22px; font-size: 14px; }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .nav-links {
+    position: fixed;
+    top: var(--nav-h); left: 0; right: 0;
+    background: var(--bg);
+    flex-direction: column;
+    padding: 24px 28px 32px;
+    gap: 20px;
+    box-shadow: 0 12px 40px rgba(61,37,20,0.12);
+    transform: translateY(-110%);
+    transition: transform var(--transition);
+    align-items: flex-start;
+  }
+  .nav-links.open { transform: translateY(0); }
+  .nav-cta { display: none; }
+}

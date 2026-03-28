@@ -1,0 +1,53 @@
+.services-page { padding-top: var(--nav-h); }
+.sp-hero {
+  background: var(--bg2);
+  padding: 64px 0 48px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.sp-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  padding: 12px 22px;
+  max-width: 520px;
+  margin: 28px auto 24px;
+  box-shadow: var(--shadow);
+}
+.sp-search input { flex:1; border:none; outline:none; font-family:var(--font); font-size:15px; background:none; color:var(--text); }
+.sp-search input::placeholder { color:var(--sub); }
+.cat-pills { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+.cat-pill {
+  padding:7px 18px; border-radius:50px; border:1.5px solid var(--border);
+  background:var(--card); color:var(--sub); font-family:var(--font); font-size:13px;
+  font-weight:600; cursor:pointer; transition:var(--transition);
+}
+.cat-pill:hover,.cat-pill.active { background:var(--acc); border-color:var(--acc); color:#fff; }
+.sp-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:22px;
+}
+.sp-card {
+  display:flex; flex-direction:column;
+  background:var(--card); border-radius:var(--radius-lg);
+  padding:28px 26px; text-decoration:none; color:var(--text);
+  border:1.5px solid var(--border); box-shadow:var(--shadow);
+  transition:var(--transition);
+}
+.sp-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); border-color:rgba(217,107,58,.3); }
+.spc-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.spc-icon { font-size:2.2rem; }
+.spc-cat { font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--acc2); background:rgba(61,92,58,.1); padding:4px 10px; border-radius:50px; }
+.spc-name { font-size:1.1rem; font-weight:700; margin-bottom:8px; }
+.spc-desc { font-size:.88rem; color:var(--sub); line-height:1.6; flex:1; margin-bottom:20px; }
+.spc-foot { display:flex; align-items:center; justify-content:space-between; }
+.spc-price { font-size:.95rem; font-weight:700; color:var(--acc); }
+.spc-book { font-size:.85rem; font-weight:700; color:var(--acc2); }
+.sp-card:hover .spc-book { text-decoration:underline; }
+.no-results { text-align:center; padding:80px 0; }
+.no-results span { font-size:3rem; display:block; margin-bottom:16px; }
+.no-results p { color:var(--sub); margin-bottom:24px; font-size:1.1rem; }
